@@ -77,7 +77,7 @@ enum Lmx_event_id : UINT32 {
 
 ![image](https://github.com/baku89/tethr/assets/2124392/ea96830f-bc32-40f3-a4ba-6769b44103c3)
 
-Hexコードのうち、PTPに関わる部分は、Leftover Capture Data（青色でハイライトされている箇所）となります。[PTPの仕様](./ptp-spec)を参考にしつつ解析してください。
+Hexコードのうち、PTPに関わる部分は、Leftover Capture Data（青色でハイライトされている箇所）となります。[PTPの仕様](./ptp-spec-ja)を参考にしつつ解析してください。
 
 ただしApple Silicon搭載のMacは以下の手順が必要です。
 
