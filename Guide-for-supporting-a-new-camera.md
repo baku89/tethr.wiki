@@ -16,7 +16,6 @@ If you are a developer, writing the code yourself is the fastest way to support 
 
 Tethr is designed to support not only USB-connected cameras but also webcams and potentially wireless cameras in the future. For the extensibility, it has several abstraction layers as follows:
 
-- [Tethr](https://github.com/baku89/tethr/tree/main/core/src/Tethr.ts): カメラオブジェクトを表す抽象クラス。全ての設定やオペレーションに `'unsupported'`（非サポート）を返す
 - [Tethr](https://github.com/baku89/tethr/tree/main/core/src/Tethr.ts): A base abstract class representing a camera object. It returns `'unsupported'` for all settings and operations.
   - [TethrWebcam](https://github.com/baku89/tethr/tree/main/core/src/TethrWebcam.ts): A webcam
   - [TethrPTPUSB](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/TethrPTPUSB.ts): USB 接続された PTP カメラ
@@ -34,7 +33,6 @@ To implement the support code, fork the repository and follow the steps below. R
 
    - e.g. `open`, `close`, `set{ConfigName}`, `get{ConfigName}Desc`
    - You don't need to override `get{ConfigName}` because it is already implemented based on `get{ConfigName}Desc`.
-   - カメラとの通信には多くの場合、PTP 規格に準じた通信機能を提供する [`this.device: PTPDevice`](https://github.com/baku89/tethr/tree/main/core/src/PTPDevice.ts) メンバを使用します。より低レイヤーな通信のために　[`this.device.usb: USBDevice`](/src/USBDevice.ts)　にアクセスすることもできます。
    - You can use the [`this.device: PTPDevice`](https://github.com/baku89/tethr/tree/main/core/src/PTPDevice.ts) for communication with the camera, which provides functions compliant with the PTP specification. You can also access the [`this.device.usb: USBDevice`](/src/USBDevice.ts) for lower-level communication.
 
 4. Add code to [`getVendorSpecificPTPUSBClass`](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/getVendorSpecificPTPUSB.ts) to detect the new camera based on the descriptor and return the corresponding subclass.
@@ -189,8 +187,6 @@ The following is an example of Command.
 > In PTP specs, OpCode stands for OperationCode, ResCode stands for ResponseCode.
 
 ### Device properties
-
-露出モードやシャッタースピードといった設定値はは DeviceProp と呼ばれており、それぞれに固有の整数値 IDであるDevicePropCode が割り振られています。また、設定値の範囲やデフォルト値、単位などの情報は、DevicePropDesc という構造体によって表現されています。設定値の読み書きには、`OpCode.GetDevicePropDesc`、`OpCode.SetDevicePropValue` といったコマンドが用いられます。
 
 Settings such as exposure mode and shutter speed are called DeviceProp, each assigned a unique integer value ID called DevicePropCode. Information such as default value, value range, and list of configurable values are represented by a structure called DevicePropDesc. Commands such as `OpCode.GetDevicePropDesc` and `OpCode.SetDevicePropValue` are used to read and write settings.
 
