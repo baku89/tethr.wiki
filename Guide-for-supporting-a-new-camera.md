@@ -177,7 +177,7 @@ The following is an example of Command.
 0d 00 00 00 | Payload[3]: 13
 ```
 
-### コードの種類
+### Code types
 
 - **`OpCode`**: The command type sent to the camera.
 - **`ResCode`**: The type of response from the camera.
@@ -192,8 +192,6 @@ Settings such as exposure mode and shutter speed are called DeviceProp, each ass
 
 > [!NOTE]
 > Prop is sometimes referred to as Property, and Desc as Descriptor in some documents.
-
-### その他の tips
 
 ### Hints
 
