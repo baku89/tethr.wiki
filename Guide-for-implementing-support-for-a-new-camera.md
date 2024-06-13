@@ -104,7 +104,7 @@ PTP has three communication types, each corresponding to the method name of [PTP
   		Host->>+Camera: Command (+OpCode)
   		Camera->>+Host: Response (+ResCode)
   ```
-- **sendData**: カメラにまとまったデータを送信する
+- **sendData**: Send data to the camera
   ```mermaid
   sequenceDiagram
   		autonumber
@@ -112,7 +112,7 @@ PTP has three communication types, each corresponding to the method name of [PTP
   		Host->>+Camera: Data (+Payload)
   		Camera->>+Host: Response (+ResCode)
   ```
-- **receiveData**: カメラからまとまったデータを取得する
+- **receiveData**: Retrieve data from the camera
   ```mermaid
   sequenceDiagram
   		autonumber
