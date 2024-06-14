@@ -18,7 +18,6 @@ Tethr is designed to support not only USB-connected cameras but also webcams and
 
 - [Tethr](https://github.com/baku89/tethr/tree/main/core/src/Tethr.ts): A base abstract class representing a camera object. It returns `'unsupported'` for all settings and operations.
   - [TethrWebcam](https://github.com/baku89/tethr/tree/main/core/src/TethrWebcam.ts): A webcam
-  - [TethrPTPUSB](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/TethrPTPUSB.ts): USB 接続された PTP カメラ
   - [TethrPTPUSB](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/TethrPTPUSB.ts): A PTP-compatible camera connected via USB
 
 In most cases, the camera you want to add support for will be implemented as a subclass of `TethrPTPUSB`.
@@ -27,15 +26,14 @@ In most cases, the camera you want to add support for will be implemented as a s
 
 To implement the support code, fork the repository and follow the steps below. Run' yarn dev' to start the demo screen for debugging.
 
-1. [TethrPTPUSB](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/TethrPTPUSB.ts)を継承したサブクラスを作成し、 `src/TethrPTPUSB/Tethr{YourCamera}.ts` というファイル名で保存します。
-2. Create a subclass that inherits from [TethrPTPUSB](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/TethrPTPUSB.ts) and save it with the file name `src/TethrPTPUSB/Tethr{YourCamera}.ts`.
-3. Override the methods of the new class according to the vendor-specific extensions.
+1. Create a subclass that inherits from [TethrPTPUSB](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/TethrPTPUSB.ts) and save it with the file name `src/TethrPTPUSB/Tethr{YourCamera}.ts`.
+2. Override the methods of the new class according to the vendor-specific extensions.
 
    - e.g. `open`, `close`, `set{ConfigName}`, `get{ConfigName}Desc`
    - You don't need to override `get{ConfigName}` because it is already implemented based on `get{ConfigName}Desc`.
    - You can use the [`this.device: PTPDevice`](https://github.com/baku89/tethr/tree/main/core/src/PTPDevice.ts) for communication with the camera, which provides functions compliant with the PTP specification. You can also access the [`this.device.usb: USBDevice`](/src/USBDevice.ts) for lower-level communication.
 
-4. Add code to [`getVendorSpecificPTPUSBClass`](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/getVendorSpecificPTPUSB.ts) to detect the new camera based on the descriptor and return the corresponding subclass.
+3. Add code to [`getVendorSpecificPTPUSBClass`](https://github.com/baku89/tethr/tree/main/core/src/TethrPTPUSB/getVendorSpecificPTPUSB.ts) to detect the new camera based on the descriptor and return the corresponding subclass.
 
 ## How to analyze the vendor-specific protocol
 
